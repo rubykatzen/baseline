@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.1](https://github.com/rubykatzen/baseline/compare/v0.19.0...v0.19.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* trigger pull request workflows on pull_request ([#219](https://github.com/rubykatzen/baseline/issues/219)) ([d6bbfc9](https://github.com/rubykatzen/baseline/commit/d6bbfc9de21c5f1632c9cb2d05eded43ece93dde))
+
 ## [0.19.0](https://github.com/rubykatzen/baseline/compare/v0.18.2...v0.19.0) (2026-09-28)
 
 
