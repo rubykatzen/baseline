@@ -251,7 +251,8 @@ class TelegramWorkflowTest(unittest.TestCase):
         steps = job["steps"]
 
         self.assertEqual(set(workflow["jobs"]), {"notify"})
-        self.assertIn("pull_request_target", job["if"])
+        self.assertIn('"pull_request"', job["if"])
+        self.assertIn('"pull_request_target"', job["if"])
         self.assertIn("merged == true", job["if"])
         self.assertIn("schedule", job["if"])
         self.assertEqual(

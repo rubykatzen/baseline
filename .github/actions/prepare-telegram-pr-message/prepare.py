@@ -100,6 +100,9 @@ def write_output(message):
         print(delimiter, file=output)
 
 
+PULL_REQUEST_EVENTS = ("pull_request", "pull_request_target")
+
+
 def main():
     repository = os.environ["REPOSITORY"]
     event_name = os.environ["EVENT_NAME"]
@@ -121,7 +124,7 @@ def main():
             "number,title,author,isDraft,url,createdAt",
         )
         message = format_digest(repository, pull_requests)
-    elif event_name == "pull_request_target" and event_action in ("opened", "ready_for_review", "reopened"):
+    elif event_name in PULL_REQUEST_EVENTS and event_action in ("opened", "ready_for_review", "reopened"):
         pull_request = gh_json(
             "pr",
             "view",
@@ -132,7 +135,7 @@ def main():
             "number,title,author,url,isDraft",
         )
         message = format_opened(repository, pull_request, event_action)
-    elif event_name == "pull_request_target" and event_action == "closed" and merged:
+    elif event_name in PULL_REQUEST_EVENTS and event_action == "closed" and merged:
         pull_request = gh_json(
             "pr",
             "view",

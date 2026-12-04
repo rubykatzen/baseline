@@ -14,7 +14,7 @@ jobs:
     if: >-
       github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request_target' &&
+      (contains(fromJSON('["pull_request","pull_request_target"]'), github.event_name) &&
       (contains(fromJSON('["opened","ready_for_review","reopened"]'), github.event.action) ||
       (github.event.action == 'closed' && github.event.pull_request.merged == true)))
     runs-on: ubuntu-latest
