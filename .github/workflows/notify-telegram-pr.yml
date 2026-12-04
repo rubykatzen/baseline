@@ -1,6 +1,6 @@
 name: Notify Telegram PR
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, ready_for_review, reopened, closed]
   schedule:
     - cron: "0 10 * * *"

@@ -127,7 +127,7 @@ Create `.github/workflows/notify-telegram-pr.yml`:
 ```yaml
 name: Notify Telegram PR
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, ready_for_review, reopened, closed]
   schedule:
     - cron: "0 10 * * *"
@@ -147,11 +147,15 @@ Baseline sends notifications for opened, reopened, ready, and merged pull
 requests, plus a daily digest of up to ten open non-draft pull requests. Empty
 digests do not send a message.
 
-`pull_request_target` keeps Telegram secrets available while loading trusted
-workflow code from the default branch. The shared workflow does not check out
-or execute pull request code. Store `TELEGRAM_CHAT_ID` as an Actions variable,
-keep `TELEGRAM_BOT_TOKEN` as a secret, and pass both explicitly rather than using
-`secrets: inherit`.
+The workflow uses `pull_request` rather than `pull_request_target`, which GitHub
+restricts on public repositories by default. Pull requests from forks do not
+receive Actions secrets, so they are not announced. Pull requests opened by
+Dependabot only receive Dependabot secrets: store `TELEGRAM_BOT_TOKEN` as a
+Dependabot secret as well to announce them. The shared workflow still accepts
+`pull_request_target` for callers that have not migrated yet.
+
+Store `TELEGRAM_CHAT_ID` as an Actions variable, keep `TELEGRAM_BOT_TOKEN` as a
+secret, and pass both explicitly rather than using `secrets: inherit`.
 
 ## Notify Telegram about releases
 
