@@ -53,7 +53,7 @@ def release_description(value, tag="", limit=RELEASE_DESCRIPTION_LIMIT):
 
 def format_published(repository, release):
     tag = release["tag"]
-    label = escape_markdown(f"release {tag}")
+    label = escape_markdown(f"Release {tag}")
     link = f"[{label}]({escape_link_url(release['url'])})"
     parts = [f"*{escape_markdown(repository)}*", f"{link} published"]
 
