@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.2](https://github.com/rubykatzen/baseline/compare/v0.19.1...v0.19.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* capitalize release and issue labels in Telegram notifications ([#224](https://github.com/rubykatzen/baseline/issues/224)) ([f99a5fd](https://github.com/rubykatzen/baseline/commit/f99a5fd896318148d9c3196af05e17318c473fad))
+
 ## [0.19.1](https://github.com/rubykatzen/baseline/compare/v0.19.0...v0.19.1) (2026-12-04)
 
 
