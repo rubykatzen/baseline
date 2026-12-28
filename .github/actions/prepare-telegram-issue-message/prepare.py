@@ -21,7 +21,7 @@ def escape_link_url(value):
 
 
 def format_closed(repository, issue, actor):
-    label = escape_markdown(f"issue {issue['number']}")
+    label = escape_markdown(f"Issue {issue['number']}")
     link = f"[{label}]({escape_link_url(issue['url'])})"
     parts = [
         f"*{escape_markdown(repository)}*",

@@ -143,7 +143,7 @@ class TelegramIssueMessageTest(unittest.TestCase):
 
         self.assertEqual(
             message,
-            "*owner/repo* • [issue 12](https://github.com/owner/repo/issues/12) closed • "
+            "*owner/repo* • [Issue 12](https://github.com/owner/repo/issues/12) closed • "
             "*Move notifications* • octocat",
         )
 
@@ -161,7 +161,7 @@ class TelegramReleaseMessageTest(unittest.TestCase):
 
         self.assertEqual(
             message,
-            "*owner/repo* • [release v1\\.2\\.3](https://github.com/owner/repo/releases/tag/v1.2.3) "
+            "*owner/repo* • [Release v1\\.2\\.3](https://github.com/owner/repo/releases/tag/v1.2.3) "
             "published • octocat",
         )
 
