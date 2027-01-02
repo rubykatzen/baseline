@@ -12,6 +12,16 @@ The examples use the latest
 updated automatically with every release. Dependabot keeps the pin current in
 consumer repositories.
 
+## Scope
+
+Baseline covers how a repository is maintained: linting, GitHub settings, shared
+files, and notifications. A workflow belongs here if it is useful to a
+repository that deploys nothing, such as a library.
+
+Building, deploying, and updating Docker apps belongs in
+[Flightdeck](https://github.com/rubykatzen/flightdeck), which uses Baseline.
+Baseline does not depend on Flightdeck.
+
 ## Lint automatically
 
 Create `.github/workflows/lint.yml`:
